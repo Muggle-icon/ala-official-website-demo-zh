@@ -1,40 +1,40 @@
 # ALA wireframe precise update
 {
-"name": "Stage Chinese wireframe content update",
-"on": {
-"push": {
-"branches": [
-"stage-mx-content-update"
-],
-"paths": [
-".github/workflows/stage-mx-content-update.yml"
-]
-}
-},
-"permissions": {
-"contents": "write"
-},
-"jobs": {
-"stage": {
-"if": "github.repository == 'Muggle-icon/ala-official-website-demo-zh' && github.ref == 'refs/heads/stage-mx-content-update'",
-"timeout-minutes": 5,
-"runs-on": "ubuntu-latest",
-"steps": [
-{
-"uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
-"with": {
-"ref": "main",
-"fetch-depth": 1
-}
-},
-{
-"name": "Apply only verified wireframe content",
-"shell": "bash",
-"run": "set -eu\ntest \"$(git rev-parse HEAD)\" = \"9291a6f0a7f41e039bf38dc632c2eb1ad4d1d859\"\ntest -z \"$(git ls-remote --heads origin refs/heads/mx-content-update-ready)\"\ngit fetch --quiet --no-tags --depth=1 origin \"$GITHUB_SHA\"\ngit show \"$GITHUB_SHA:.github/workflows/stage-mx-content-update.yml\" >/tmp/ala-mx-stage.yml\ngit switch -c mx-content-update-ready\npython3 - <<'PYTHON'\nimport subprocess, base64, zlib, hashlib, json\nfrom pathlib import Path\ndata=Path('/tmp/ala-mx-stage.yml').read_text().splitlines()\npacked=base64.b64decode(''.join(l[7:] for l in data if l.startswith('# DATA ')),validate=True)\nassert hashlib.sha256(packed).hexdigest()=='88effa2cb947ff4713da61b987f74112b57ca08aca52258b5a4b5d7486139891'\nfiles={'mx/creditos/index.html': ['7bc0aee0f047c2403c51797539d06265711bab62105ebbbc7121955acc964e4b', '84ba1bc35bdc014449dad707f39d21ba8eda0796acdc1e4637544658f867769e'], 'mx/index.html': ['e76e7e91eede3b743b877a27c76262ca0f43007e512dcad6af8515fa96a408fe', 'c36b202720418e7ccb1e2ecaa002c5d01472d9d25b9c1130f51d5d4bda1a5dc8'], 'mx/review/index.html': ['c5b4c626800afc7d8e9105df924b19fccecacc2f25a901f28984d012b9300e29', '41a77e021d0a2ed0e7d07a71003334c7b589d859a482960fffabef2676537096'], 'mx/site.css': ['5d1cc2c8e163ce07e68d7f1ddddd1c0a23d3a57e66fc71c530d076e84d7ca579', '175bbb9329c0e9814d440c84cddacd1c1a401083517fff7701ed87acd0b7b942']}\nfor f,(before,_) in files.items():\n    assert f.startswith('mx/') and hashlib.sha256(Path(f).read_bytes()).hexdigest()==before,f\npatch=zlib.decompress(packed)\nsubprocess.run(['git','apply','--check'],input=patch,check=True)\nsubprocess.run(['git','apply'],input=patch,check=True)\nfor f,(_,after) in files.items():assert hashlib.sha256(Path(f).read_bytes()).hexdigest()==after,f\n\nPYTHON\ngit add -- mx/\ntest \"$(git diff --cached --name-only | wc -l)\" -eq 4\ntest -z \"$(git diff --cached --name-only -- . ':(exclude)mx/**')\"\ngit -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update Chinese wireframe content in place'\ngit push origin HEAD:refs/heads/mx-content-update-ready\n"
-}
-]
-}
-}
+ "name": "Stage Chinese wireframe content update",
+ "on": {
+  "push": {
+   "branches": [
+    "stage-mx-content-update"
+   ],
+   "paths": [
+    ".github/workflows/stage-mx-content-update.yml"
+   ]
+  }
+ },
+ "permissions": {
+  "contents": "write"
+ },
+ "jobs": {
+  "stage": {
+   "if": "github.repository == 'Muggle-icon/ala-official-website-demo-zh' && github.ref == 'refs/heads/stage-mx-content-update'",
+   "timeout-minutes": 5,
+   "runs-on": "ubuntu-latest",
+   "steps": [
+    {
+     "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+     "with": {
+      "ref": "main",
+      "fetch-depth": 1
+     }
+    },
+    {
+     "name": "Apply only verified wireframe content",
+     "shell": "bash",
+     "run": "set -eu\ntest \"$(git rev-parse HEAD)\" = \"9291a6f0a7f41e039bf38dc632c2eb1ad4d1d859\"\ntest -z \"$(git ls-remote --heads origin refs/heads/mx-content-update-ready)\"\ngit fetch --quiet --no-tags --depth=1 origin \"$GITHUB_SHA\"\ngit show \"$GITHUB_SHA:.github/workflows/stage-mx-content-update.yml\" >/tmp/ala-mx-stage.yml\ngit switch -c mx-content-update-ready\npython3 - <<'PYTHON'\nimport subprocess, base64, zlib, hashlib, json\nfrom pathlib import Path\ndata=Path('/tmp/ala-mx-stage.yml').read_text().splitlines()\npacked=base64.b64decode(''.join(l[7:] for l in data if l.startswith('# DATA ')),validate=True)\nassert hashlib.sha256(packed).hexdigest()=='88effa2cb947ff4713da61b987f74112b57ca08aca52258b5a4b5d7486139891'\nfiles={'mx/creditos/index.html': ['7bc0aee0f047c2403c51797539d06265711bab62105ebbbc7121955acc964e4b', '84ba1bc35bdc014449dad707f39d21ba8eda0796acdc1e4637544658f867769e'], 'mx/index.html': ['e76e7e91eede3b743b877a27c76262ca0f43007e512dcad6af8515fa96a408fe', 'c36b202720418e7ccb1e2ecaa002c5d01472d9d25b9c1130f51d5d4bda1a5dc8'], 'mx/review/index.html': ['c5b4c626800afc7d8e9105df924b19fccecacc2f25a901f28984d012b9300e29', '41a77e021d0a2ed0e7d07a71003334c7b589d859a482960fffabef2676537096'], 'mx/site.css': ['5d1cc2c8e163ce07e68d7f1ddddd1c0a23d3a57e66fc71c530d076e84d7ca579', '175bbb9329c0e9814d440c84cddacd1c1a401083517fff7701ed87acd0b7b942']}\nfor f,(before,_) in files.items():\n    assert f.startswith('mx/') and hashlib.sha256(Path(f).read_bytes()).hexdigest()==before,f\npatch=zlib.decompress(packed)\npatch = patch.replace(b'</html>+<!doctype', b'</html>\\n\\\\ No newline at end of file\\n+<!doctype').replace(b'</html>--- a/', b'</html>\\n\\\\ No newline at end of file\\n--- a/')\nsubprocess.run(['git','apply','--check'],input=patch,check=True)\nsubprocess.run(['git','apply'],input=patch,check=True)\nfor f,(_,after) in files.items():assert hashlib.sha256(Path(f).read_bytes()).hexdigest()==after,f\n\nPYTHON\ngit add -- mx/\ntest \"$(git diff --cached --name-only | wc -l)\" -eq 4\ntest -z \"$(git diff --cached --name-only -- . ':(exclude)mx/**')\"\ngit -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update Chinese wireframe content in place'\ngit push origin HEAD:refs/heads/mx-content-update-ready\n"
+    }
+   ]
+  }
+ }
 }
 # DATA eNrtXOtTG1eW/56/opfUbCUDEi/jB2BNUtnMTqo2U/PYrZr5NNVIDeqxpNa0hLHjSpXABsRTGPMwBswjYIhtJGxjAxKPqt3/ZKJuSZ/yL+zv3NPdagmw8WRe2WUyhVvd95577rnn8TvntOTxeCS5Pnyr3q8rATWu
 # DATA xerVSEC55Q3Gw6EPamtrpY6zHn7yieRprLsi1dKfTz75wNP+LwHNH78dVSR67munv1JIjnRdr/kq6PnslzW4pcgBX3tYicuSPyjrMSV+vaY73um5WmPdjchh5XrNTVXpiWp6vEbya5G4EsGoHjUQD14PKDdVv+IR
