@@ -1,0 +1,17 @@
+/* Chinese typography on the existing desktop and mobile layouts. */
+#tech, .restore-dialog {
+  font-family: Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+#tech :is(h1,h2,h3) { letter-spacing: 0; }
+#tech .home-outline-link {
+  display: table;
+  margin: 15px auto 24px;
+  color: #173cff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 1rem;
+  font-weight: 550;
+}
+.home-review-outline p { margin: 14px 0 0; line-height: 1.65; }
+.home-footer-disclosures, .home-safety-registry, .home-footer-name { overflow-wrap: anywhere; }
+#tech .home-download-facts dd { font-size: clamp(1.1rem,2vw,1.75rem); }
