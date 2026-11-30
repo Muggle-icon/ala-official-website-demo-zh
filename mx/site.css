@@ -204,10 +204,6 @@ footer > * + * { margin-top: 11px; }
 }
 .skip {position:absolute;top:0;left:10px;transform:translateY(-120%);background:#fff;padding:8px;z-index:5;}
 .skip:focus {transform:none;}
-.offer .amount {display:flex;gap:8px;align-items:baseline;line-height:1.1;margin-block:12px 18px;}
-.amount strong {font-size:clamp(38px,5vw,64px);letter-spacing:-.045em;font-variant-numeric:tabular-nums;}
-.amount span {font-weight:650;}
-.offer hr {border:0;border-top:1px solid var(--line);}
 .split>div>h2+p,.split>div>p+.actions,.feature>*+* {margin-top:14px;}
 .split .eyebrow+h2 {margin-top:9px;}
 .receipt .total {font-size:1.1rem;font-weight:700;}
@@ -229,3 +225,20 @@ footer>.meta {margin-top:24px;}
 @media (max-width:680px) {.band{grid-template-columns:1fr;}.footer-links{grid-template-columns:repeat(2,minmax(0,1fr));}.hero-copy h1 br {display:none;}.contact{padding-block:8px;}}
 
 .process {border-left:2px solid var(--line);padding:0 0 0 clamp(17px,3vw,34px);}.process ol{padding-left:1.35em;margin:14px 0}.process li{padding:4px}.process li p{color:var(--muted)}.terms-separator{margin-inline:7px}footer>.meta a{min-height:0!important;}
+
+.range-hero { grid-template-columns: minmax(0, 1.35fr) minmax(290px, .85fr); }
+.range-hero h1 { margin: 16px 0 12px; }
+.range-label, .range-currency { font-size: 1.125rem; font-weight: 550; letter-spacing: 0; }
+.range-label { display: block; margin-bottom: .45rem; }
+.range-number { display: inline-block; font-size: clamp(2.65rem, 5.7vw, 5.3rem); line-height: 1.03; letter-spacing: -.045em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.range-currency { display: inline-block; }
+.range-note { color: var(--muted); }
+.download-panel { border-left: 1px solid var(--line); padding-left: clamp(22px, 3vw, 42px); }
+.download-panel h2 { margin-bottom: 14px; font-size: 1.2rem; }
+.download-panel .actions, .range-links { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.range-links { margin-top: 8px; column-gap: 22px; }
+@media (max-width: 680px) {
+  .range-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .range-hero h1 { margin: 10px 0; }
+  .download-panel { padding: 16px 0 0; border: 0; border-top: 1px solid var(--faint-line); }
+}
