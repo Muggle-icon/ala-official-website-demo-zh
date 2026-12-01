@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ALA 官网首页结构 · 中文线框</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; --text: #202020; --sub: #4e4e4e; --muted: #595959; --line: #cececb; --panel: #f1f1ef; }
+    body { margin: 0; color: var(--text); background: #fff; font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif; line-height: 1.55; }
+    h1, h2, h3, p, ul { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, summary, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #444; outline-offset: 3px; }
+    a:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .sheet { max-width: 1000px; margin: 0 auto; padding: 28px 28px 36px; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; margin-bottom: 22px; }
+    .sheet-head h1 { font-size: 32px; line-height: 1.2; font-weight: 720; letter-spacing: -.035em; }
+    .sheet-head a { font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .module { display: grid; grid-template-columns: 88px minmax(0,1fr); column-gap: 14px; margin-top: 10px; scroll-margin-top: 12px; }
+    .gutter { display: flex; flex-direction: column; align-items: start; justify-content: start; padding: 16px 0 0 0; color: #474747; font-size: 15px; font-weight: 650; line-height: 1.3; }
+    .gutter .n { color: #656565; font: 600 12px/1.3 ui-monospace, Menlo, monospace; margin-bottom: 5px; }
+    .gutter .pos { display: block; color: #595959; font-weight: 400; font-size: 12px; margin-top: 3px; }
+    .panel { min-width: 0; padding: 20px 24px; border-radius: 13px; background: var(--panel); }
+    .header-panel { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding-top: 13px; padding-bottom: 13px; background: #fff; border: 1px solid var(--line); }
+    .wordmark { font: 760 24px/1 Arial,sans-serif; letter-spacing: -.065em; }
+    nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    nav a { font-size: 14px; white-space: nowrap; }
+    .menu-mobile { display: none; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 14px; background: #e8e8e6; }
+    .eyebrow, .minor, .meta { font-size: 14px; color: var(--sub); }
+    .eyebrow { margin-bottom: 5px; font-weight: 600; }
+    .amount { margin: 0 0 5px; line-height: 1.05; }
+    .amount strong { display: inline-block; font-size: 45px; font-weight: 720; letter-spacing: -.05em; }
+    .amount small { display: inline-block; font-size: 18px; margin-left: 8px; font-weight: 650; white-space: nowrap; }
+    .hero-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+    .store { display: inline-flex; align-items: center; justify-content: center; padding: 6px 13px; border: 1px solid #585858; border-radius: 6px; background: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+    .hero-actions .store:first-child { color: #fff; background: #30302f; border-color: #30302f; }
+    .title { font-size: 23px; line-height: 1.35; letter-spacing: -.025em; font-weight: 690; }
+    .copy { color: #3e3e3d; margin-top: 5px; font-size: 16px; }
+    .links { display: flex; align-items: baseline; gap: 7px 20px; flex-wrap: wrap; margin-top: 10px; }
+    .link { width: fit-content; font-size: 15px; line-height: 1.5; font-weight: 630; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .mini-title { color: #343434; font-weight: 650; font-size: 16px; line-height: 1.5; }
+    .columns { display: grid; grid-template-columns: minmax(0,1.17fr) minmax(0,.83fr); gap: 22px; align-items: start; }
+    .side { min-width: 0; border-left: 1px solid var(--line); padding-left: 20px; }
+    .steps { padding: 0; margin: 4px 0 0; list-style: none; counter-reset: step; }
+    .steps li { counter-increment: step; font-size: 15px; line-height: 1.6; color: #373737; }
+    .steps li::before { content: counter(step) "."; font: 600 13px/1 Menlo,monospace; color: var(--muted); margin-right: 7px; }
+    .faq { margin-top: 8px; }
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:first-child { border: 0; }
+    details>summary { cursor: pointer; }
+    .faq summary { padding: 5px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 550; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font: 500 18px/1 Arial,sans-serif; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { font-size: 15px; color: #464646; margin: 1px 20px 9px 0; }
+    .support { padding-top: 2px; }
+    .support p { margin: 4px 0; }
+    .related { display: grid; gap: 7px; }
+    .related a { font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+    .legal-name { font-weight: 650; overflow-wrap: anywhere; }
+    .notice { display: flex; align-items: baseline; gap: 2px 13px; flex-wrap: wrap; margin-bottom: 5px; }
+    .notice span { font-size: 14px; color: var(--sub); }
+    .foot { background: #e8e8e6; }
+    .footcols { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .footcols section { display: flex; flex-direction: column; align-items: start; gap: 3px; }
+    .footcols a { font-size: 14px; }
+    .disclosure { padding-top: 10px; margin-top: 12px; border-top: 1px solid #c7c7c4; font-size: 13px; color: #484848; }
+    @media (max-width: 790px) {
+      nav { gap: 10px; }
+      .sheet { padding: 20px 18px 28px; }
+      .module { grid-template-columns: 72px minmax(0,1fr); gap: 9px; }
+      .panel { padding: 16px 18px; }
+      .header-panel { padding-top: 12px; padding-bottom: 12px; }
+      .columns { gap: 14px; }
+      .side { padding-left: 13px; }
+    }
+    @media (max-width: 650px) {
+      .sheet { padding: 20px 14px 25px; }
+      .sheet-head { margin-bottom: 17px; }
+      .sheet-head h1 { font-size: 25px; }
+      .sheet-head a { font-size: 12px; }
+      .module { display: block; margin-top: 16px; }
+      .gutter { flex-direction: row; gap: 8px; align-items: baseline; padding: 0 2px 6px; font-size: 14px; }
+      .gutter .n, .gutter .pos { margin: 0; }
+      .gutter .pos { display: inline; margin-left: 6px; }
+      .header-panel { display: block; position: relative; }
+      .header-panel>.wordmark { position: absolute; top: 12px; left: 16px; }
+      .header-panel>.menu-wide { display: none; }
+      .menu-mobile { display: block; }
+      .menu-mobile summary { text-align: right; margin-left: auto; width: fit-content; font-size: 14px; font-weight: 600; list-style: none; }
+      .menu-mobile nav { display: grid; grid-template-columns: repeat(2,1fr); padding-top: 16px; }
+      .panel { border-radius: 9px; }
+      .hero { grid-template-columns: 1fr; gap: 12px; }
+      .hero-actions { flex-direction: row; flex-wrap: wrap; }
+      .amount strong { font-size: 37px; }
+      .amount small { font-size: 15px; margin-left: 5px; }
+      .title { font-size: 21px; }
+      .copy { font-size: 15px; }
+      .columns { display: block; }
+      .side { border-left: none; padding: 10px 0 0; border-top: 1px solid var(--line); margin-top: 11px; }
+      .footcols { grid-template-columns: repeat(2,1fr); }
+    }
+    @media print { .sheet { padding: 0; } .module { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="sheet-head"><h1>ALA 官网首页结构</h1><a href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/">打开整站 Demo ↗</a></div>
+    <div class="module" id="top">
+      <div class="gutter">页头导航</div>
+      <header class="panel header-panel">
+        <a class="wordmark" href="#loan" aria-label="ALA 首页首屏">ALA</a>
+        <nav class="menu-wide" aria-label="首页栏目"><a href="#producto">产品中心</a><a href="#ayuda">帮助中心</a><a href="#educacion">金融教育</a><a href="#seguridad">科技与安全</a><a href="#compania">关于我们</a><a href="#noticias">新闻中心</a><a href="#historias">用户故事</a></nav>
+        <details class="menu-mobile"><summary>栏目菜单 ☰</summary><nav aria-label="首页栏目"><a href="#producto">产品中心</a><a href="#ayuda">帮助中心</a><a href="#educacion">金融教育</a><a href="#seguridad">科技与安全</a><a href="#compania">关于我们</a><a href="#noticias">新闻中心</a><a href="#historias">用户故事</a></nav></details>
+      </header>
+    </div>
+    <section class="module" id="loan" aria-labelledby="hero-title">
+      <div class="gutter"><span class="n">01</span><span>首屏</span></div>
+      <div class="panel hero">
+        <div><p class="eyebrow">ALA 墨西哥个人借款 · 可申请金额</p><h2 class="amount" id="hero-title"><strong>100–50,000</strong><small>墨西哥比索</small></h2>
+          <p class="minor">实际可借金额和期限以审核结果为准。</p><div class="links"><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/creditos/#requisitos">查看申请条件</a><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/creditos/#costos">利率、CAT 与费用</a></div></div>
+        <div class="hero-actions"><a class="store" href="https://play.google.com/store/apps/details?id=prestamo.dinero.ala&amp;hl=es_MX">Google Play 下载</a><a class="store" href="https://apps.apple.com/mx/app/ala-pr%C3%A9stamos-de-dinero/id6755587513">App Store 下载</a></div>
+      </div>
+    </section>
+    <section class="module" id="producto" aria-labelledby="product-title">
+      <div class="gutter"><span class="n">02</span><span>产品中心<span class="pos">第二屏</span></span></div>
+      <div class="panel columns">
+        <div><h2 class="title" id="product-title">申请 ALA 前，需要准备什么？</h2><p class="copy">准备好有效的 INE 或 IFE 身份证件、本人名下的墨西哥银行账户，以及用于注册的手机号。</p><div class="links"><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/creditos/#requisitos">查看完整申请条件 →</a></div></div>
+        <div class="side"><h3 class="mini-title">怎样在 App 里申请？</h3><ol class="steps"><li>注册并提交资料</li><li>查看审核结果</li><li>获批后，核对费用和还款计划</li></ol><div class="links"><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/creditos/#proceso">查看申请流程 →</a></div></div>
+      </div>
+    </section>
+    <section class="module" id="ayuda" aria-labelledby="help-title">
+      <div class="gutter"><span class="n">03</span><span>帮助中心</span></div>
+      <div class="panel columns">
+        <div><h2 class="title" id="help-title">关于账单和还款，你想问什么？</h2><div class="faq">
+          <details><summary>下一期什么时候还，要还多少钱？</summary><p>在 ALA App 打开「我的账户」里的「我的借款」，选择对应借款，查看本期应还金额和到期日。</p></details>
+          <details><summary>我已付款，为什么还收到提醒？</summary><p>先在 App 核对账单。若款项尚未入账，保留付款凭证、日期和金额，联系官方客服核查，避免重复付款。</p></details>
+          <details><summary>怎样核实催收来电？</summary><p>先挂断电话，再通过 ALA 官方客服核对来电身份和付款要求。</p></details>
+        </div></div>
+        <div class="side support"><h3 class="mini-title">需要人工帮助？</h3><p class="minor">查询账单、核实还款记录或提交投诉。</p><div class="links"><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/ayuda/#contacto">联系官方客服</a><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/ayuda/#reclamaciones">投诉与异议</a></div><div class="links"><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/ayuda/">全部帮助 →</a></div></div>
+      </div>
+    </section>
+    <section class="module" id="educacion" aria-labelledby="education-title">
+      <div class="gutter"><span class="n">04</span><span>金融教育</span></div>
+      <div class="panel columns"><div><h2 class="title" id="education-title">下一次发薪前，手头的钱够用吗？</h2><p class="copy">把发薪前要付的房租、生活费和账单写进日历，看看哪一天的钱最紧。</p><div class="links"><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/educacion-financiera/#presupuesto">做一道预算练习 →</a></div></div>
+        <div class="side related"><h3 class="mini-title">更多借款常识</h3><a href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/educacion-financiera/#comparar">比较两份借款报价，先看哪些费用？</a><a href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/educacion-financiera/#historial">拿到信用报告，先核对哪三项？</a></div>
+      </div>
+    </section>
+    <section class="module" id="seguridad" aria-labelledby="security-title">
+      <div class="gutter"><span class="n">05</span><span>科技与安全</span></div>
+      <div class="panel"><h2 class="title" id="security-title">收到自称 ALA 的付款链接？</h2><p class="copy">先在官方 App 核对收款信息。请勿向个人账户转账，也不要把短信验证码告诉他人。</p><div class="links"><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/seguridad/#canales">核对官方渠道 →</a><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/seguridad/#alertas">识别可疑联系 →</a></div></div>
+    </section>
+    <section class="module" id="compania" aria-labelledby="about-title">
+      <div class="gutter"><span class="n">06</span><span>关于我们</span></div>
+      <div class="panel"><h2 class="title" id="about-title">谁在墨西哥运营 ALA？</h2><p class="copy">ALA 的运营公司为 <span class="legal-name" lang="es">Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R.</span></p><div class="links"><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/nosotros/#registro">查看公司资料与登记 →</a></div></div>
+    </section>
+    <section class="module" id="noticias" aria-labelledby="news-title">
+      <div class="gutter"><span class="n">07</span><span>新闻中心</span></div>
+      <div class="panel"><div class="notice"><span>公司发布</span><span><time datetime="2026-01-17">2026 年 1 月 17 日</time></span></div><h2 class="title" id="news-title"><a href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/noticias/#comunicados">ALA 介绍在墨西哥开展线上借款服务的思路</a></h2><div class="links"><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/noticias/#comunicados">阅读新闻稿 →</a><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/noticias/">全部新闻 →</a></div></div>
+    </section>
+    <section class="module" id="historias" aria-labelledby="story-title">
+      <div class="gutter"><span class="n">08</span><span>用户故事<span class="pos">待授权案例</span></span></div>
+      <div class="panel"><h2 class="title" id="story-title">用户故事</h2><p class="copy">目前还没有公开的用户故事。</p><div class="links"><a class="link" href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/historias/">查看用户故事 →</a></div></div>
+    </section>
+    <div class="module">
+      <div class="gutter">页脚</div>
+      <footer class="panel foot"><div class="footcols">
+        <section><h2 class="mini-title">借款费用与合同</h2><a href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/creditos/#costos">利率、费用与年度总成本（CAT）</a><a href="https://www.alaprestamo.com/channel/ios_contract">借款合同（西语）</a></section>
+        <section><h2 class="mini-title">客服与投诉</h2><a href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/ayuda/#contacto">联系官方客服</a><a href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/ayuda/#reclamaciones">投诉与异议</a></section>
+        <section><h2 class="mini-title">公司与隐私</h2><a href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/nosotros/#registro">公司登记信息</a><a href="https://muggle-icon.github.io/ala-official-website-demo-zh/mx/seguridad/#privacidad">隐私声明</a></section>
+      </div><p class="disclosure">平均年度总成本（CAT）548.61%，不含增值税（IVA）。计算日期为 2026 年 6 月 30 日，仅供了解和比较。</p></footer>
+    </div>
+  </main>
+  <script>
+    const menu = document.querySelector('.menu-mobile');
+    menu.querySelector('nav').addEventListener('click', function (event) {
+      if (event.target.closest('a')) menu.open = false;
+    });
+  </script>
+</body>
+</html>
